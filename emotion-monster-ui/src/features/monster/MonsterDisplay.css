@@ -1,0 +1,52 @@
+/* src/features/monster/MonsterDisplay.css */
+.monster-display {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.monster-image {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 30px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.growth-bar-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.growth-bar {
+  width: 100%;
+  height: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.growth-bar::-webkit-progress-bar {
+  background-color: var(--background-color);
+}
+.growth-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}

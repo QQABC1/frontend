@@ -1,0 +1,51 @@
+/* src/features/task/TaskCard.css */
+.task-card {
+  margin: 20px;
+  padding: 25px;
+  background-color: color-mix(in srgb, var(--primary-color) 20%, white);
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  animation: slideUp 0.5s ease-out;
+}
+
+.task-title {
+  font-family: var(--font-title);
+  margin-top: 0;
+  color: var(--text-color);
+}
+
+.task-description {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.complete-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--white-color);
+  background: linear-gradient(145deg, var(--secondary-color), var(--primary-color));
+  box-shadow: 3px 3px 10px color-mix(in srgb, var(--secondary-color) 70%, black 30%);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.complete-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 15px color-mix(in srgb, var(--secondary-color) 70%, black 30%);
+}
+
+.complete-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

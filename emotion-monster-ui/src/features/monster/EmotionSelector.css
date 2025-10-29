@@ -1,0 +1,41 @@
+/* src/features/monster/EmotionSelector.css */
+.emotion-selector {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.emotion-selector h2 {
+  font-family: var(--font-title);
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.emotion-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.emotion-button {
+  padding: 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-color);
+  background: linear-gradient(145deg, var(--btn-color), color-mix(in srgb, var(--btn-color) 70%, white));
+  box-shadow: 5px 5px 15px #bebebe, -5px -5px 15px #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.emotion-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 8px 8px 20px #bebebe, -8px -8px 20px #ffffff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
