@@ -1,7 +1,7 @@
 // src/api/monsterApi.ts
 import axios from 'axios';
 import api from './axiosConfig';
-import type { IMonster } from '../types';
+import type { IMonster, IFeedResponse } from '../types';
 import type { EmotionType } from '../types';
 
 export const getActiveMonster = async (): Promise<IMonster | null> => {
@@ -22,7 +22,7 @@ export const createMonster = async (emotionType: EmotionType): Promise<IMonster>
   return response.data;
 };
 
-export const feedMonster = async (emotionType: EmotionType): Promise<IMonster> => {
-  const response = await api.post<IMonster>('/monsters/feed', { emotionType });
+export const feedMonster = async (emotionType: EmotionType): Promise<IFeedResponse> => {
+  const response = await api.post<IFeedResponse>('/monsters/feed', { emotionType });
   return response.data;
 };

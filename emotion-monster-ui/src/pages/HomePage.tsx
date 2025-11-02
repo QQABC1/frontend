@@ -1,5 +1,7 @@
 // src/pages/HomePage.tsx
 import { useState, useEffect } from 'react';
+import { DndContext } from '@dnd-kit/core';
+import type { DragEndEvent } from '@dnd-kit/core';
 import type { IMonster, ITask } from '../types';
 import type { EmotionType } from '../types';
 import * as monsterApi from '../api/monsterApi';
@@ -9,6 +11,8 @@ import EmotionSelector from '../features/monster/EmotionSelector';
 import MonsterDisplay from '../features/monster/MonsterDisplay';
 import TaskCard from '../features/task/TaskCard';
 import Loader from '../components/Loader';
+import EnergyOrb from '../components/EnergyOrb';
+import EvolutionAnimation from '../features/monster/EvolutionAnimation';
 
 const HomePage = () => {
   const [monster, setMonster] = useState<IMonster | null>(null);
@@ -16,6 +20,9 @@ const HomePage = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isFeeding, setIsFeeding] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isEnergyOrbVisible, setIsEnergyOrbVisible] = useState(false);
+  const [taskCompleted, setTaskCompleted] = useState(false);
+  const [isEvolutionAnimationVisible, setIsEvolutionAnimationVisible] = useState(false);
 
   // 1. 页面加载时，获取活跃怪兽
   useEffect(() => {
@@ -67,20 +74,68 @@ const HomePage = () => {
     }
   };
 
-  // 4. 处理任务完成 -> 喂养怪兽
-  const handleCompleteTask = async () => {
-    if (!monster) return;
-    setIsFeeding(true);
-    setError(null); // 清除之前的错误
-    try {
-      const updatedMonster = await monsterApi.feedMonster(monster.emotionType);
-      setMonster(updatedMonster);
-    } catch (error) {
-      console.error('喂养怪兽失败:', error);
-      setError('喂养怪兽失败，请检查网络连接或稍后重试');
-    } finally {
-      setIsFeeding(false);
+  // 4. 处理任务确认 -> 显示能量球
+  const handleTaskConfirmed = () => {
+    setTaskCompleted(true);
+    setIsEnergyOrbVisible(true);
+  };
+
+  // 5. 处理拖拽结束事件
+  const handleDragEnd = async (event: DragEndEvent) => {
+    const { active, over } = event;
+    
+    if (active.id === 'energy-orb' && over?.id === 'monster-drop-zone') {
+      // 拖拽成功，开始喂养怪兽
+      if (!monster) return;
+      
+      setIsFeeding(true);
+      setError(null);
+      
+      try {
+        const feedResponse = await monsterApi.feedMonster(monster.emotionType);
+        
+        // 检查是否触发进化
+        if (feedResponse.evolutionTriggered) {
+          // 显示进化动画
+          setIsEvolutionAnimationVisible(true);
+        } else {
+          // 没有进化，直接更新怪兽状态
+          setMonster(feedResponse.monster);
+        }
+        
+        // 成功后隐藏能量球并重置任务状态
+        setIsEnergyOrbVisible(false);
+        setTaskCompleted(false);
+      } catch (error) {
+        console.error('喂养怪兽失败:', error);
+        setError('喂养怪兽失败，请检查网络连接或稍后重试');
+        // 失败时也隐藏能量球
+        setIsEnergyOrbVisible(false);
+        setTaskCompleted(false);
+      } finally {
+        setIsFeeding(false);
+      }
+    } else {
+      // 拖拽失败，隐藏能量球
+      setIsEnergyOrbVisible(false);
+      setTaskCompleted(false);
     }
+  };
+
+  // 6. 处理进化动画完成
+  const handleEvolutionAnimationComplete = () => {
+    setIsEvolutionAnimationVisible(false);
+    // 重新获取最新的怪兽数据
+    const fetchUpdatedMonster = async () => {
+      try {
+        const activeMonster = await monsterApi.getActiveMonster();
+        setMonster(activeMonster);
+      } catch (error) {
+        console.error('获取更新后的怪兽失败:', error);
+        setError('获取怪兽信息失败，请刷新页面重试');
+      }
+    };
+    fetchUpdatedMonster();
   };
 
   // 根据不同状态渲染不同 UI
@@ -127,8 +182,20 @@ const HomePage = () => {
     if (monster) {
       return (
         <>
-          <MonsterDisplay monster={monster} />
-          {task && <TaskCard task={task} onComplete={handleCompleteTask} isLoading={isFeeding} />}
+          <DndContext onDragEnd={handleDragEnd}>
+            <MonsterDisplay monster={monster} />
+            {task && !taskCompleted && (
+              <TaskCard 
+                task={task} 
+                onComplete={handleTaskConfirmed} 
+                isLoading={isFeeding} 
+              />
+            )}
+            {isEnergyOrbVisible && <EnergyOrb emotionType={monster.emotionType} />}
+          </DndContext>
+          {isEvolutionAnimationVisible && (
+            <EvolutionAnimation onAnimationComplete={handleEvolutionAnimationComplete} />
+          )}
         </>
       );
     }

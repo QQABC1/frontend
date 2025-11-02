@@ -1,0 +1,40 @@
+/* src/features/monster/EvolutionAnimation.css */
+.evolution-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 999;
+}
+
+/* 这个元素会叠加在怪兽的中心位置，需要父组件定位 */
+.aura, .light-orb {
+  position: absolute; /* 让它脱离文档流，可以居中 */
+  border-radius: 50%;
+}
+
+.aura {
+  width: 200px;
+  height: 200px;
+  border: 5px solid var(--secondary-color);
+  box-shadow: 0 0 20px var(--secondary-color), inset 0 0 20px var(--secondary-color);
+}
+
+.light-orb {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, white, var(--primary-color));
+}
+
+.evolution-text {
+  font-family: var(--font-title);
+  font-size: 48px;
+  color: var(--primary-color);
+  text-shadow: 0 0 10px white;
+}
