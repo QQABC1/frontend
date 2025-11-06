@@ -32,3 +32,17 @@ body {
   display: flex;
   flex-direction: column;
 }
+
+/* 布局组件样式 */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.main-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  /* 关键：为底部导航栏留出空间 */
+  padding-bottom: 60px;
+}

@@ -1,0 +1,61 @@
+/* src/features/diary/DiaryEntryCard.css */
+.diary-entry-card {
+  background: white;
+  border-radius: 12px;
+  border-left: 4px solid #ddd;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  animation: slideInUp 0.4s ease-out;
+}
+
+.diary-entry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.emotion-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emotion-icon {
+  font-size: 18px;
+}
+
+.emotion-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.entry-date {
+  font-size: 12px;
+  color: #888;
+}
+
+.entry-content {
+  line-height: 1.6;
+  color: #555;
+  font-size: 14px;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,5 +1,7 @@
 // src/pages/HomePage.tsx
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { FaBook } from 'react-icons/fa';
 import { DndContext } from '@dnd-kit/core';
 import type { DragEndEvent } from '@dnd-kit/core';
 import type { IMonster, ITask } from '../types';
@@ -205,9 +207,15 @@ const HomePage = () => {
 
   return (
     <main style={{ display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
-      {/* 可以加一个炫酷的顶部导航栏 */}
-      <header style={{ padding: '15px 20px', fontFamily: 'var(--font-title)', fontSize: '22px', textAlign: 'center', color: 'var(--primary-color)' }}>
-        情绪小怪兽
+      <header style={{ padding: '15px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        {/* 占位符，保持标题居中 */}
+        <div style={{ width: '24px' }}></div>
+        <span style={{ fontFamily: 'var(--font-title)', fontSize: '22px', color: 'var(--primary-color)' }}>
+          情绪小怪兽
+        </span>
+        <Link to="/timeline" style={{ fontSize: '20px', color: '#555' }}>
+          <FaBook />
+        </Link>
       </header>
       {renderContent()}
     </main>
